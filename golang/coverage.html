@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>golang: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">lab3_sem3/golang/array.go (100.0%)</option>
+				
+				<option value="file1">lab3_sem3/golang/bst.go (94.5%)</option>
+				
+				<option value="file2">lab3_sem3/golang/hashtable.go (93.5%)</option>
+				
+				<option value="file3">lab3_sem3/golang/list.go (90.1%)</option>
+				
+				<option value="file4">lab3_sem3/golang/queue.go (100.0%)</option>
+				
+				<option value="file5">lab3_sem3/golang/serialize.go (100.0%)</option>
+				
+				<option value="file6">lab3_sem3/golang/slist.go (90.2%)</option>
+				
+				<option value="file7">lab3_sem3/golang/stack.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package ds
+
+import "errors"
+
+type Array struct {
+        data []int
+}
+
+func NewArray() *Array <span class="cov8" title="1">{
+        return &amp;Array{data: make([]int, 0)}
+}</span>
+
+func (a *Array) IsEmpty() bool <span class="cov8" title="1">{ return len(a.data) == 0 }</span>
+func (a *Array) Size() int     <span class="cov8" title="1">{ return len(a.data) }</span>
+
+func (a *Array) AddToEnd(v int) <span class="cov8" title="1">{
+        a.data = append(a.data, v)
+}</span>
+
+func (a *Array) AddToIndex(idx int, v int) error <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt; len(a.data) </span><span class="cov8" title="1">{
+                return errors.New("index out of range")
+        }</span>
+        <span class="cov8" title="1">a.data = append(a.data, 0)
+        copy(a.data[idx+1:], a.data[idx:])
+        a.data[idx] = v
+        return nil</span>
+}
+
+func (a *Array) DeleteAtIndex(idx int) error <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return errors.New("index out of range")
+        }</span>
+        <span class="cov8" title="1">copy(a.data[idx:], a.data[idx+1:])
+        a.data = a.data[:len(a.data)-1]
+        return nil</span>
+}
+
+func (a *Array) Replace(idx int, v int) error <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return errors.New("index out of range")
+        }</span>
+        <span class="cov8" title="1">a.data[idx] = v
+        return nil</span>
+}
+
+func (a *Array) Get(idx int) (int, error) <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return 0, errors.New("index out of range")
+        }</span>
+        <span class="cov8" title="1">return a.data[idx], nil</span>
+}
+
+func (a *Array) Clear() <span class="cov8" title="1">{
+        a.data = a.data[:0]
+}</span>
+
+func (a *Array) ToSlice() []int <span class="cov8" title="1">{
+        out := make([]int, len(a.data))
+        copy(out, a.data)
+        return out
+}</span>
+
+func (a *Array) FromSlice(vals []int) <span class="cov8" title="1">{
+        a.data = append([]int(nil), vals...)
+}</span>
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package ds
+
+type BSTNode struct {
+        Value int
+        left  *BSTNode
+        right *BSTNode
+}
+
+type BST struct {
+        root *BSTNode
+        size int
+}
+
+func NewBST() *BST <span class="cov8" title="1">{ return &amp;BST{} }</span>
+
+func (t *BST) IsEmpty() bool <span class="cov8" title="1">{ return t.size == 0 }</span>
+func (t *BST) Size() int     <span class="cov8" title="1">{ return t.size }</span>
+
+func (t *BST) Insert(v int) bool <span class="cov8" title="1">{
+        if t.root == nil </span><span class="cov8" title="1">{
+                t.root = &amp;BSTNode{Value: v}
+                t.size = 1
+                return true
+        }</span>
+        <span class="cov8" title="1">cur := t.root
+        for </span><span class="cov8" title="1">{
+                if v == cur.Value </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+                <span class="cov8" title="1">if v &lt; cur.Value </span><span class="cov8" title="1">{
+                        if cur.left == nil </span><span class="cov8" title="1">{
+                                cur.left = &amp;BSTNode{Value: v}
+                                t.size++
+                                return true
+                        }</span>
+                        <span class="cov8" title="1">cur = cur.left</span>
+                } else<span class="cov8" title="1"> {
+                        if cur.right == nil </span><span class="cov8" title="1">{
+                                cur.right = &amp;BSTNode{Value: v}
+                                t.size++
+                                return true
+                        }</span>
+                        <span class="cov8" title="1">cur = cur.right</span>
+                }
+        }
+}
+
+func (t *BST) Search(v int) bool <span class="cov8" title="1">{
+        cur := t.root
+        for cur != nil </span><span class="cov8" title="1">{
+                if v == cur.Value </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">if v &lt; cur.Value </span><span class="cov8" title="1">{
+                        cur = cur.left
+                }</span> else<span class="cov8" title="1"> {
+                        cur = cur.right
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (t *BST) Remove(v int) bool <span class="cov8" title="1">{
+        var removed bool
+        t.root, removed = removeRec(t.root, v)
+        if removed </span><span class="cov8" title="1">{
+                t.size--
+        }</span>
+        <span class="cov8" title="1">return removed</span>
+}
+
+func removeRec(n *BSTNode, v int) (*BSTNode, bool) <span class="cov8" title="1">{
+        if n == nil </span><span class="cov8" title="1">{
+                return nil, false
+        }</span>
+        <span class="cov8" title="1">if v &lt; n.Value </span><span class="cov8" title="1">{
+                var ok bool
+                n.left, ok = removeRec(n.left, v)
+                return n, ok
+        }</span>
+        <span class="cov8" title="1">if v &gt; n.Value </span><span class="cov0" title="0">{
+                var ok bool
+                n.right, ok = removeRec(n.right, v)
+                return n, ok
+        }</span>
+
+        <span class="cov8" title="1">if n.left == nil &amp;&amp; n.right == nil </span><span class="cov8" title="1">{
+                return nil, true
+        }</span>
+        <span class="cov8" title="1">if n.left == nil </span><span class="cov8" title="1">{
+                return n.right, true
+        }</span>
+        <span class="cov8" title="1">if n.right == nil </span><span class="cov0" title="0">{
+                return n.left, true
+        }</span>
+
+        <span class="cov8" title="1">succ := n.right
+        for succ.left != nil </span><span class="cov8" title="1">{
+                succ = succ.left
+        }</span>
+        <span class="cov8" title="1">n.Value = succ.Value
+        var ok bool
+        n.right, ok = removeRec(n.right, succ.Value)
+        return n, ok</span>
+}
+
+func (t *BST) Clear() <span class="cov8" title="1">{
+        t.root = nil
+        t.size = 0
+}</span>
+
+func (t *BST) InOrder() []int <span class="cov8" title="1">{
+        out := make([]int, 0, t.size)
+        var dfs func(*BSTNode)
+        dfs = func(n *BSTNode) </span><span class="cov8" title="1">{
+                if n == nil </span><span class="cov8" title="1">{
+                        return
+                }</span>
+                <span class="cov8" title="1">dfs(n.left)
+                out = append(out, n.Value)
+                dfs(n.right)</span>
+        }
+        <span class="cov8" title="1">dfs(t.root)
+        return out</span>
+}
+
+func (t *BST) FromSlice(vals []int) <span class="cov8" title="1">{
+        t.Clear()
+        for _, v := range vals </span><span class="cov8" title="1">{
+                t.Insert(v)
+        }</span>
+}</pre>
+		
+		<pre class="file" id="file2" style="display: none">package ds
+
+type htEntry struct {
+        key   int
+        value int
+        next  *htEntry
+}
+
+type HashTable struct {
+        buckets []*htEntry
+        count   int
+}
+
+func NewHashTable(size int) *HashTable <span class="cov8" title="1">{
+        if size &lt; 1 </span><span class="cov0" title="0">{
+                size = 1
+        }</span>
+        <span class="cov8" title="1">return &amp;HashTable{buckets: make([]*htEntry, size)}</span>
+}
+
+func (h *HashTable) Size() int <span class="cov8" title="1">{ return h.count }</span>
+func (h *HashTable) IsEmpty() bool <span class="cov8" title="1">{ return h.count == 0 }</span>
+
+func (h *HashTable) hash(key int) int <span class="cov8" title="1">{
+        if key &lt; 0 </span><span class="cov0" title="0">{
+                key = -key
+        }</span>
+        <span class="cov8" title="1">return key % len(h.buckets)</span>
+}
+
+func (h *HashTable) Insert(key, value int) <span class="cov8" title="1">{
+        i := h.hash(key)
+        for e := h.buckets[i]; e != nil; e = e.next </span><span class="cov8" title="1">{
+                if e.key == key </span><span class="cov8" title="1">{
+                        e.value = value
+                        return
+                }</span>
+        }
+        <span class="cov8" title="1">h.buckets[i] = &amp;htEntry{key: key, value: value, next: h.buckets[i]}
+        h.count++</span>
+}
+
+func (h *HashTable) Get(key int) (int, bool) <span class="cov8" title="1">{
+        i := h.hash(key)
+        for e := h.buckets[i]; e != nil; e = e.next </span><span class="cov8" title="1">{
+                if e.key == key </span><span class="cov8" title="1">{
+                        return e.value, true
+                }</span>
+        }
+        <span class="cov8" title="1">return 0, false</span>
+}
+
+func (h *HashTable) Contains(key int) bool <span class="cov8" title="1">{
+        _, ok := h.Get(key)
+        return ok
+}</span>
+
+func (h *HashTable) Remove(key int) bool <span class="cov8" title="1">{
+        i := h.hash(key)
+        var prev *htEntry
+        cur := h.buckets[i]
+        for cur != nil </span><span class="cov8" title="1">{
+                if cur.key == key </span><span class="cov8" title="1">{
+                        if prev == nil </span><span class="cov0" title="0">{
+                                h.buckets[i] = cur.next
+                        }</span> else<span class="cov8" title="1"> {
+                                prev.next = cur.next
+                        }</span>
+                        <span class="cov8" title="1">h.count--
+                        return true</span>
+                }
+                <span class="cov8" title="1">prev = cur
+                cur = cur.next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (h *HashTable) Clear() <span class="cov8" title="1">{
+        for i := range h.buckets </span><span class="cov8" title="1">{
+                h.buckets[i] = nil
+        }</span>
+        <span class="cov8" title="1">h.count = 0</span>
+}
+
+// Для сериализации удобно хранить как список пар
+type KV struct {
+        Key   int `json:"key"`
+        Value int `json:"value"`
+}
+
+func (h *HashTable) ToSlice() []KV <span class="cov8" title="1">{
+        out := make([]KV, 0, h.count)
+        for _, b := range h.buckets </span><span class="cov8" title="1">{
+                for e := b; e != nil; e = e.next </span><span class="cov8" title="1">{
+                        out = append(out, KV{Key: e.key, Value: e.value})
+                }</span>
+        }
+        <span class="cov8" title="1">return out</span>
+}
+
+func (h *HashTable) FromSlice(kvs []KV) <span class="cov8" title="1">{
+        h.Clear()
+        for _, kv := range kvs </span><span class="cov8" title="1">{
+                h.Insert(kv.Key, kv.Value)
+        }</span>
+}</pre>
+		
+		<pre class="file" id="file3" style="display: none">package ds
+
+type ListNode struct {
+        Value int
+        prev  *ListNode
+        next  *ListNode
+}
+
+type List struct {
+        head *ListNode
+        tail *ListNode
+        size int
+}
+
+func NewList() *List <span class="cov8" title="1">{ return &amp;List{} }</span>
+
+func (l *List) IsEmpty() bool <span class="cov8" title="1">{ return l.size == 0 }</span>
+func (l *List) Size() int     <span class="cov0" title="0">{ return l.size }</span>
+
+func (l *List) AddFront(v int) <span class="cov8" title="1">{
+        n := &amp;ListNode{Value: v}
+        if l.head == nil </span><span class="cov8" title="1">{
+                l.head, l.tail = n, n
+        }</span> else<span class="cov8" title="1"> {
+                n.next = l.head
+                l.head.prev = n
+                l.head = n
+        }</span>
+        <span class="cov8" title="1">l.size++</span>
+}
+
+func (l *List) AddBack(v int) <span class="cov8" title="1">{
+        n := &amp;ListNode{Value: v}
+        if l.tail == nil </span><span class="cov8" title="1">{
+                l.head, l.tail = n, n
+        }</span> else<span class="cov8" title="1"> {
+                n.prev = l.tail
+                l.tail.next = n
+                l.tail = n
+        }</span>
+        <span class="cov8" title="1">l.size++</span>
+}
+
+func (l *List) AddBefore(before, v int) bool <span class="cov8" title="1">{
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                if cur.Value == before </span><span class="cov8" title="1">{
+                        if cur == l.head </span><span class="cov0" title="0">{
+                                l.AddFront(v)
+                        }</span> else<span class="cov8" title="1"> {
+                                n := &amp;ListNode{Value: v}
+                                n.prev = cur.prev
+                                n.next = cur
+                                cur.prev.next = n
+                                cur.prev = n
+                                l.size++
+                        }</span>
+                        <span class="cov8" title="1">return true</span>
+                }
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *List) AddAfter(after, v int) bool <span class="cov8" title="1">{
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                if cur.Value == after </span><span class="cov8" title="1">{
+                        if cur == l.tail </span><span class="cov0" title="0">{
+                                l.AddBack(v)
+                        }</span> else<span class="cov8" title="1"> {
+                                n := &amp;ListNode{Value: v}
+                                n.prev = cur
+                                n.next = cur.next
+                                cur.next.prev = n
+                                cur.next = n
+                                l.size++
+                        }</span>
+                        <span class="cov8" title="1">return true</span>
+                }
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *List) DeleteFront() bool <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if l.head == l.tail </span><span class="cov0" title="0">{
+                l.head, l.tail = nil, nil
+        }</span> else<span class="cov8" title="1"> {
+                l.head = l.head.next
+                l.head.prev = nil
+        }</span>
+        <span class="cov8" title="1">l.size--
+        return true</span>
+}
+
+func (l *List) DeleteBack() bool <span class="cov8" title="1">{
+        if l.tail == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if l.head == l.tail </span><span class="cov8" title="1">{
+                l.head, l.tail = nil, nil
+        }</span> else<span class="cov8" title="1"> {
+                l.tail = l.tail.prev
+                l.tail.next = nil
+        }</span>
+        <span class="cov8" title="1">l.size--
+        return true</span>
+}
+
+func (l *List) DeleteValue(v int) bool <span class="cov8" title="1">{
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                if cur.Value != v </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">switch </span>{
+                case cur == l.head:<span class="cov8" title="1">
+                        return l.DeleteFront()</span>
+                case cur == l.tail:<span class="cov8" title="1">
+                        return l.DeleteBack()</span>
+                default:<span class="cov8" title="1">
+                        cur.prev.next = cur.next
+                        cur.next.prev = cur.prev
+                        l.size--
+                        return true</span>
+                }
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *List) Search(v int) bool <span class="cov0" title="0">{
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov0" title="0">{
+                if cur.Value == v </span><span class="cov0" title="0">{
+                        return true
+                }</span>
+        }
+        <span class="cov0" title="0">return false</span>
+}
+
+func (l *List) Clear() <span class="cov8" title="1">{
+        l.head, l.tail = nil, nil
+        l.size = 0
+}</span>
+
+func (l *List) ToSlice() []int <span class="cov8" title="1">{
+        out := make([]int, 0, l.size)
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                out = append(out, cur.Value)
+        }</span>
+        <span class="cov8" title="1">return out</span>
+}
+
+func (l *List) FromSlice(vals []int) <span class="cov8" title="1">{
+        l.Clear()
+        for _, v := range vals </span><span class="cov8" title="1">{
+                l.AddBack(v)
+        }</span>
+}</pre>
+		
+		<pre class="file" id="file4" style="display: none">package ds
+
+type Queue struct {
+        data []int
+}
+
+func NewQueue() *Queue <span class="cov8" title="1">{ return &amp;Queue{data: make([]int, 0)} }</span>
+
+func (q *Queue) IsEmpty() bool <span class="cov8" title="1">{ return len(q.data) == 0 }</span>
+func (q *Queue) Size() int     <span class="cov8" title="1">{ return len(q.data) }</span>
+
+func (q *Queue) Enqueue(v int) <span class="cov8" title="1">{ q.data = append(q.data, v) }</span>
+
+func (q *Queue) Dequeue() (int, bool) <span class="cov8" title="1">{
+        if len(q.data) == 0 </span><span class="cov8" title="1">{
+                return 0, false
+        }</span>
+        <span class="cov8" title="1">v := q.data[0]
+        q.data = q.data[1:]
+        return v, true</span>
+}
+
+func (q *Queue) Peek() (int, bool) <span class="cov8" title="1">{
+        if len(q.data) == 0 </span><span class="cov8" title="1">{
+                return 0, false
+        }</span>
+        <span class="cov8" title="1">return q.data[0], true</span>
+}
+
+func (q *Queue) Search(v int) bool <span class="cov8" title="1">{
+        for _, x := range q.data </span><span class="cov8" title="1">{
+                if x == v </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (q *Queue) Clear() <span class="cov8" title="1">{ q.data = q.data[:0] }</span>
+
+func (q *Queue) ToSlice() []int <span class="cov8" title="1">{
+        out := make([]int, len(q.data))
+        copy(out, q.data)
+        return out
+}</span>
+
+func (q *Queue) FromSlice(vals []int) <span class="cov8" title="1">{
+        q.data = append([]int(nil), vals...)
+}</pre>
+		
+		<pre class="file" id="file5" style="display: none">package ds
+
+import (
+        "encoding/gob"
+        "encoding/json"
+        "os"
+)
+
+func SaveBinary(path string, data any) error <span class="cov8" title="1">{
+        f, err := os.Create(path)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer f.Close()
+        return gob.NewEncoder(f).Encode(data)</span>
+}
+
+func LoadBinary(path string, out any) error <span class="cov8" title="1">{
+        f, err := os.Open(path)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer f.Close()
+        return gob.NewDecoder(f).Decode(out)</span>
+}
+
+func SaveText(path string, data any) error <span class="cov8" title="1">{
+        b, err := json.MarshalIndent(data, "", "  ")
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(path, b, 0644)</span>
+}
+
+func LoadText(path string, out any) error <span class="cov8" title="1">{
+        b, err := os.ReadFile(path)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return json.Unmarshal(b, out)</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package ds
+
+type SListNode struct {
+        Value int
+        next  *SListNode
+}
+
+type SList struct {
+        head *SListNode
+        size int
+}
+
+func NewSList() *SList <span class="cov8" title="1">{ return &amp;SList{} }</span>
+
+func (l *SList) IsEmpty() bool <span class="cov8" title="1">{ return l.size == 0 }</span>
+func (l *SList) Size() int     <span class="cov8" title="1">{ return l.size }</span>
+
+func (l *SList) AddFront(v int) <span class="cov8" title="1">{
+        l.head = &amp;SListNode{Value: v, next: l.head}
+        l.size++
+}</span>
+
+func (l *SList) AddBack(v int) <span class="cov8" title="1">{
+        n := &amp;SListNode{Value: v}
+        if l.head == nil </span><span class="cov8" title="1">{
+                l.head = n
+                l.size++
+                return
+        }</span>
+        <span class="cov8" title="1">cur := l.head
+        for cur.next != nil </span><span class="cov8" title="1">{
+                cur = cur.next
+        }</span>
+        <span class="cov8" title="1">cur.next = n
+        l.size++</span>
+}
+
+func (l *SList) AddAfter(after, v int) bool <span class="cov8" title="1">{
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                if cur.Value == after </span><span class="cov8" title="1">{
+                        cur.next = &amp;SListNode{Value: v, next: cur.next}
+                        l.size++
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *SList) DeleteFront() bool <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">l.head = l.head.next
+        l.size--
+        return true</span>
+}
+
+func (l *SList) DeleteValue(v int) bool <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if l.head.Value == v </span><span class="cov8" title="1">{
+                return l.DeleteFront()
+        }</span>
+        <span class="cov8" title="1">prev := l.head
+        for cur := l.head.next; cur != nil; cur = cur.next </span><span class="cov0" title="0">{
+                if cur.Value == v </span><span class="cov0" title="0">{
+                        prev.next = cur.next
+                        l.size--
+                        return true
+                }</span>
+                <span class="cov0" title="0">prev = cur</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *SList) Search(v int) bool <span class="cov8" title="1">{
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                if cur.Value == v </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *SList) Clear() <span class="cov8" title="1">{
+        l.head = nil
+        l.size = 0
+}</span>
+
+func (l *SList) ToSlice() []int <span class="cov8" title="1">{
+        out := make([]int, 0, l.size)
+        for cur := l.head; cur != nil; cur = cur.next </span><span class="cov8" title="1">{
+                out = append(out, cur.Value)
+        }</span>
+        <span class="cov8" title="1">return out</span>
+}
+
+func (l *SList) FromSlice(vals []int) <span class="cov8" title="1">{
+        l.Clear()
+        for _, v := range vals </span><span class="cov8" title="1">{
+                l.AddBack(v)
+        }</span>
+}</pre>
+		
+		<pre class="file" id="file7" style="display: none">package ds
+
+type Stack struct {
+        data []int
+}
+
+func NewStack() *Stack <span class="cov8" title="1">{ return &amp;Stack{data: make([]int, 0)} }</span>
+
+func (s *Stack) IsEmpty() bool <span class="cov8" title="1">{ return len(s.data) == 0 }</span>
+func (s *Stack) Size() int     <span class="cov8" title="1">{ return len(s.data) }</span>
+
+func (s *Stack) Push(v int) <span class="cov8" title="1">{ s.data = append(s.data, v) }</span>
+
+func (s *Stack) Pop() (int, bool) <span class="cov8" title="1">{
+        n := len(s.data)
+        if n == 0 </span><span class="cov8" title="1">{
+                return 0, false
+        }</span>
+        <span class="cov8" title="1">v := s.data[n-1]
+        s.data = s.data[:n-1]
+        return v, true</span>
+}
+
+func (s *Stack) Peek() (int, bool) <span class="cov8" title="1">{
+        n := len(s.data)
+        if n == 0 </span><span class="cov8" title="1">{
+                return 0, false
+        }</span>
+        <span class="cov8" title="1">return s.data[n-1], true</span>
+}
+
+func (s *Stack) Clear() <span class="cov8" title="1">{ s.data = s.data[:0] }</span>
+
+func (s *Stack) ToSlice() []int <span class="cov8" title="1">{
+        out := make([]int, len(s.data))
+        copy(out, s.data)
+        return out
+}</span>
+
+func (s *Stack) FromSlice(vals []int) <span class="cov8" title="1">{
+        s.data = append([]int(nil), vals...)
+}</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
